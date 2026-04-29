@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rathi 💎</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00f5d4;
+  font-family: monospace;
+  text-align: center;
+  overflow: hidden;
+}
+
+a {
+  color: #ff4d6d;
+  font-size: 22px;
+  border: 1px solid #ff4d6d;
+  padding: 10px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  position: relative;
+  top: 40vh;
+}
+
+#text {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  white-space: pre-line;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* ❤️ floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="#" onclick="startMessage()">Tap here 💌</a>
+<div id="text"></div>
+
+<script>
+const message = `Dear Rathi 💎 
+
+Hey hiii nga 🫶🏻
+
+Hope ur preparation gone well 😁 
+Sry for distributing u 😅 
+
+Don't be stress just calm and casually attend the exams ✨💐
+
+And all the best nga 💐😅😁😜
+
+Exam nalla pannunga 
+
+And hope you cleared it ass soon as ur first attempt 😁,
+
+_yours obediently: Ajay 😁😜🫶🏻.
+
+Tattaahh 
+
+Go go study well 😁`;
+
+let i = 0;
+
+function startMessage() {
+  document.querySelector("a").style.display = "none";
+  typeWriter();
+  createHearts();
+}
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
